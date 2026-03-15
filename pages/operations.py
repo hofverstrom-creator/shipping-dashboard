@@ -237,24 +237,11 @@ selected_region = st.pills(
 
 region = map_regions.get(selected_region, map_regions["Global"])
 
-# MarineTraffic embed
-mt_embed = f"""
-<script type="text/javascript">
-    var width="100%";
-    var height="500";
-    var border="1";
-    var shownames="true";
-    var maptype="4";
-    var latitude="{region['lat']}";
-    var longitude="{region['lon']}";
-    var zoom="{region['zoom']}";
-    var trackvessel="0";
-    var fleet="";
-    var language="en";
-    var showmenu="";
-    var remember="false";
-</script>
-<script type="text/javascript" src="https://www.marinetraffic.com/js/embed.js"></script>
-"""
+# Build MarineTraffic URL with region coordinates
+mt_url = (
+    f"https://www.marinetraffic.com/en/ais/home/"
+    f"centerx:{region['lon']}/centery:{region['lat']}/zoom:{region['zoom']}"
+)
 
-components.html(mt_embed, height=520)
+st.link_button(f"🌐 Open {selected_region} in MarineTraffic", mt_url, use_container_width=True)
+st.caption("Opens in a new tab — MarineTraffic restricts embedded maps on third-party sites")
